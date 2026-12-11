@@ -244,6 +244,7 @@ function hello_shoppable_scripts() {
 		array(
 			'id'     => 'slick',
 			'url'    => get_template_directory_uri() . '/assets/slick/slick.min.js',
+			'ver'    => '1.1.2',
 			'footer' => true
 		),
 		array(
@@ -274,6 +275,7 @@ function hello_shoppable_scripts() {
 		array(
 			'id'     => 'hello-shoppable-custom',
 			'url'    => get_template_directory_uri() . '/assets/js/custom.min.js',
+			'ver'    => '1.1.2',
 			'footer' => true
 		)
 	);
@@ -324,7 +326,7 @@ add_action( 'wp_enqueue_scripts', 'hello_shoppable_scripts' );
 */
 function hello_shoppable_add_scripts( $scripts ){
 	foreach ( $scripts as $key => $value ) {
-		wp_enqueue_script( $value['id'] , $value['url'] , array( 'jquery', 'jquery-masonry' ), 0.8, $value['footer'] );
+		wp_enqueue_script( $value['id'] , $value['url'] , array( 'jquery', 'jquery-masonry' ), isset( $value['ver'] ) ? $value['ver'] : 0.8, $value['footer'] );
 	}
 }
 

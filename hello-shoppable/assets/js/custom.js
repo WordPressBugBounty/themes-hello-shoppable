@@ -270,24 +270,40 @@ jQuery( document ).ready( function() {
   });
 
   /**
+  * Sliders are initialised only inside the theme's own markup. Sliders found
+  * in content that users can write (posts, comments, widgets) are skipped, and
+  * the data-slick attribute is removed so Slick never reads options from it.
+  */
+  var bosaUserContent = '.entry-content, .comment-content, .comment-body, .comments-area, .widget, .textwidget, .wp-block-latest-comments';
+  function bosaThemeSliders( wrapSelector, sliderSelector ) {
+    return $( wrapSelector ).find( sliderSelector ).filter( function() {
+      return ! $( this ).closest( bosaUserContent ).length;
+    }).removeAttr( 'data-slick' ).removeData( 'slick' );
+  }
+
+  /**
   * Header image slider
   */
-  $( '.header-image-slider' ).slick({
-      dots: true,
-      arrows: true,
-      adaptiveHeight: false,
-      fade: HELLOSHOPPABLE.header_image_slider.fade,
-      speed: parseInt( HELLOSHOPPABLE.header_image_slider.fadeControl ),
-      cssEase: 'linear',
-      autoplay: HELLOSHOPPABLE.header_image_slider.autoplay,
-      autoplaySpeed: HELLOSHOPPABLE.header_image_slider.autoplaySpeed,
-      infinite: true,
-      prevArrow: $( '.header-slider-prev' ),
-      nextArrow: $( '.header-slider-next' ),
-      rows: 0,
-      appendDots: $( '.header-slider-dots' ),
-    });
-  $( '.header-image-slider' ).attr( 'dir', 'ltr' );
+  bosaThemeSliders( '.header-image-wrap', '.header-image-slider' ).each( function() {
+    var $slider = $( this ),
+      $wrap = $slider.closest( '.header-image-wrap' );
+    $slider.slick({
+        dots: true,
+        arrows: true,
+        adaptiveHeight: false,
+        fade: HELLOSHOPPABLE.header_image_slider.fade,
+        speed: parseInt( HELLOSHOPPABLE.header_image_slider.fadeControl ),
+        cssEase: 'linear',
+        autoplay: HELLOSHOPPABLE.header_image_slider.autoplay,
+        autoplaySpeed: HELLOSHOPPABLE.header_image_slider.autoplaySpeed,
+        infinite: true,
+        prevArrow: $wrap.find( '.header-slider-prev' ),
+        nextArrow: $wrap.find( '.header-slider-next' ),
+        rows: 0,
+        appendDots: $wrap.find( '.header-slider-dots' ).add( $wrap.next( '.header-slider-dots' ) ),
+      });
+    $slider.attr( 'dir', 'ltr' );
+  });
 
   /**
   * Slick navigation
@@ -339,49 +355,57 @@ jQuery( document ).ready( function() {
   /**
   * Main posts slider
   */
-  $( '.main-slider' ).slick({
-      dots: true,
-      arrows: true,
-      adaptiveHeight: false,
-      fade: HELLOSHOPPABLE.main_slider.fade,
-      speed: parseInt( HELLOSHOPPABLE.main_slider.fadeControl ),
-      cssEase: 'linear',
-      autoplay: HELLOSHOPPABLE.main_slider.autoplay,
-      autoplaySpeed: HELLOSHOPPABLE.main_slider.autoplaySpeed,
-      infinite: true,
-      prevArrow: $( '.main-slider-prev' ),
-      nextArrow: $( '.main-slider-next' ),
-      rows: 0,
-      appendDots: $( '.main-slider-dots' ),
-    });
-  $( '.main-slider' ).attr( 'dir', 'ltr' );
+  bosaThemeSliders( '.main-slider-wrap', '.main-slider' ).each( function() {
+    var $slider = $( this ),
+      $wrap = $slider.closest( '.main-slider-wrap' );
+    $slider.slick({
+        dots: true,
+        arrows: true,
+        adaptiveHeight: false,
+        fade: HELLOSHOPPABLE.main_slider.fade,
+        speed: parseInt( HELLOSHOPPABLE.main_slider.fadeControl ),
+        cssEase: 'linear',
+        autoplay: HELLOSHOPPABLE.main_slider.autoplay,
+        autoplaySpeed: HELLOSHOPPABLE.main_slider.autoplaySpeed,
+        infinite: true,
+        prevArrow: $wrap.find( '.main-slider-prev' ),
+        nextArrow: $wrap.find( '.main-slider-next' ),
+        rows: 0,
+        appendDots: $wrap.find( '.main-slider-dots' ).add( $wrap.next( '.main-slider-dots' ) ),
+      });
+    $slider.attr( 'dir', 'ltr' );
+  });
 
-  $( '.main-slider-layout-three' ).slick({
-      dots: true,
-      arrows: true,
-      adaptiveHeight: false,
-      speed: parseInt( HELLOSHOPPABLE.main_slider.fadeControl ),
-      cssEase: 'linear',
-      autoplay: HELLOSHOPPABLE.main_slider.autoplay,
-      autoplaySpeed: HELLOSHOPPABLE.main_slider.autoplaySpeed,
-      infinite: true,
-      prevArrow: $( '.main-slider-prev' ),
-      nextArrow: $( '.main-slider-next' ),
-      rows: 0,
-      appendDots: $( '.main-slider-dots' ),
-      slidesToShow: HELLOSHOPPABLE.main_slider.slidesToShow,
-      slidesToScroll: 1,
-      responsive: [
-        {
-          breakpoint: 480,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1
+  bosaThemeSliders( '.main-slider-wrap', '.main-slider-layout-three' ).each( function() {
+    var $slider = $( this ),
+      $wrap = $slider.closest( '.main-slider-wrap' );
+    $slider.slick({
+        dots: true,
+        arrows: true,
+        adaptiveHeight: false,
+        speed: parseInt( HELLOSHOPPABLE.main_slider.fadeControl ),
+        cssEase: 'linear',
+        autoplay: HELLOSHOPPABLE.main_slider.autoplay,
+        autoplaySpeed: HELLOSHOPPABLE.main_slider.autoplaySpeed,
+        infinite: true,
+        prevArrow: $wrap.find( '.main-slider-prev' ),
+        nextArrow: $wrap.find( '.main-slider-next' ),
+        rows: 0,
+        appendDots: $wrap.find( '.main-slider-dots' ).add( $wrap.next( '.main-slider-dots' ) ),
+        slidesToShow: HELLOSHOPPABLE.main_slider.slidesToShow,
+        slidesToScroll: 1,
+        responsive: [
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1
+            }
           }
-        }
-      ]
-    });
-  $( '.main-slider-layout-three' ).attr( 'dir', 'ltr' );
+        ]
+      });
+    $slider.attr( 'dir', 'ltr' );
+  });
 
   /**
   * Sticky sidebar

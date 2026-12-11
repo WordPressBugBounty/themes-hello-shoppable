@@ -4,7 +4,7 @@ Tags: blog, portfolio, news, grid-Layout, one-column, two-columns, three-columns
 Requires at least: 5.0
 Requires PHP: 5.6
 Tested up to: 6.9
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,6 +24,9 @@ Hello Shoppable is beautiful multipurpose ecommerce theme. Hello Shoppable is be
 Hello Shoppable includes support for WooCommerce, Elementor, Breadcrumb NavXT and Contact From 7.
 
 == Changelog ==
+
+= 1.1.2 =
+* Security: fixed a stored XSS issue in sliders.
 
 = 1.1.1 =
 * Php 8.5 compatibility.
@@ -60,7 +63,7 @@ Hello Shoppable includes support for WooCommerce, Elementor, Breadcrumb NavXT an
 * Initial release.
 
 == Resources ==
-* Based on Underscores https://underscores.me/, (C) 2012-2017 Automattic, Inc., [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
+* Based on Underscores https://underscores.me/, (C) 2012-2017 Automattic, Inc., GPLv2 or later, https://www.gnu.org/licenses/gpl-2.0.html
 * Normalize.css 
   Source: http://necolas.github.io/normalize.css 
   License URL: https://github.com/necolas/normalize.css/blob/master/LICENSE.md [MIT]
@@ -82,9 +85,9 @@ Hello Shoppable includes support for WooCommerce, Elementor, Breadcrumb NavXT an
   License URL: https://github.com/ComputerWolf/SlickNav/blob/master/MIT-LICENSE.txt [MIT]
 
 * Font Awesome http://fontawesome.io/
-  Icons — CC BY 4.0 License
-  Fonts — SIL OFL 1.1 License
-  Code  — MIT License
+  Icons - CC BY 4.0 License
+  Fonts - SIL OFL 1.1 License
+  Code  - MIT License
 
 * Theia Sticky Sidebar 
   Source: https://github.com/WeCodePixels/theia-sticky-sidebar

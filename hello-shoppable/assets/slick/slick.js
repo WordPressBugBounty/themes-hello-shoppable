@@ -146,6 +146,31 @@
 
             dataSettings = $(element).data('slick') || {};
 
+            // Bosa security fix: data-slick comes from the page, and posts or comments
+            // can contain it. These options are passed to jQuery $() and would turn an
+            // HTML string into live elements (stored XSS), so they are only accepted
+            // from the theme's own script, never from data-slick.
+            // The same options can also arrive through responsive[].settings.
+            if ( $.isPlainObject( dataSettings ) ) {
+                var bosaStripUnsafe = function( obj ) {
+                    $.each( [ 'prevArrow', 'nextArrow', 'appendArrows', 'appendDots', 'customPaging', 'asNavFor' ], function( i, key ) {
+                        delete obj[ key ];
+                    });
+                };
+                bosaStripUnsafe( dataSettings );
+                if ( Array.isArray( dataSettings.responsive ) ) {
+                    $.each( dataSettings.responsive, function( i, item ) {
+                        if ( $.isPlainObject( item ) && $.isPlainObject( item.settings ) ) {
+                            bosaStripUnsafe( item.settings );
+                        }
+                    });
+                } else {
+                    delete dataSettings.responsive;
+                }
+            } else {
+                dataSettings = {};
+            }
+
             _.options = $.extend({}, _.defaults, settings, dataSettings);
 
             _.currentSlide = _.options.initialSlide;

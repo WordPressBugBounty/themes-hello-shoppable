@@ -1,3 +1,6 @@
+= 1.1.2 =
+* Security: fixed a stored XSS issue in sliders.
+
 = 1.1.1 =
 * Php 8.5 compatibility.
 
